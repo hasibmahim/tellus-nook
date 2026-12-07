@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi'))",
+        "seats": {
+          "$seatId": {
+            ".write": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi')) && (!data.exists() || data.child('uid').val() === auth.uid || !newData.exists())"
+          }
+        },
+        "messages": {
+          "$msgId": {
+            ".write": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi')) && newData.child('uid').val() === auth.uid"
+          }
+        },
+        "stats": {
+          ".write": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi'))"
+        }
+      }
+    },
+    "campus": {
+      "tellusPulse": {
+        ".read": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi'))",
+        ".write": "auth != null && (auth.token.email.endsWith('@student.oulu.fi') || auth.token.email.endsWith('@oulu.fi'))"
+      }
+    }
+  }
+}

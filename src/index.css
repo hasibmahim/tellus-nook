@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #161917;
+    color: #f4efe6;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aurora Borealis (Revontulet) flowing ribbons */
+@keyframes auroraShift {
+  0% {
+    transform: translateX(-8%) skewX(-8deg) scaleY(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateX(6%) skewX(6deg) scaleY(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-8%) skewX(-8deg) scaleY(1);
+    opacity: 0.72;
+  }
+}
+
+@keyframes auroraShiftReverse {
+  0% {
+    transform: translateX(6%) skewX(10deg) scaleY(1.05);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(-7%) skewX(-6deg) scaleY(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(6%) skewX(10deg) scaleY(1.05);
+    opacity: 0.55;
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(155px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0px) scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-9px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes lampPulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-aurora-1 {
+  animation: auroraShift 14s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: auroraShiftReverse 19s ease-in-out infinite;
+}
+
+.animate-snow {
+  animation: snowFall linear infinite;
+}
+
+.animate-bob {
+  animation: gentleBob 3.2s ease-in-out infinite;
+}
+
+.animate-steam {
+  animation: steamRise 2.2s ease-out infinite;
+}
+
+.animate-lamp {
+  animation: lampPulse 4s ease-in-out infinite;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 196, 168, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 196, 168, 0.38);
+}
