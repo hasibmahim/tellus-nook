@@ -23,3 +23,6 @@ bun run dev
 
 ## Production Firebase Setup
 See [SETUP_FIREBASE.md](./SETUP_FIREBASE.md) for configuring Firebase Auth (`@student.oulu.fi`), Realtime Database security rules (`database.rules.json`), and Firebase Hosting.
+
+## Software Project Specification & v2 Component Roadmap
+See [docs/SOFTWARE_PROJECT_SPEC.md](./docs/SOFTWARE_PROJECT_SPEC.md) for the full architecture, planned v2 components (responsive mobile polish, multiplayer *Kahvitauko* games, Oulu course-code matching, private group tables, live Oulu weather/Aurora bridge, and personal focus badges), Firebase v2 schema, and phased implementation plan.
